@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pretty Queen Dishes serves delicious African meals in Abuja. Taste the craft behind every plate.">
+  <title>Pretty Queen Dishes | African Meals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home"><span class="brand-mark">PQ</span><span>Pretty Queen <b>Dishes</b><small>A TASTE OF AFRICA</small></span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open navigation">☰</button>
+    <nav id="mainNav">
+      <a href="#home">Home</a><a href="#about">Our Story</a><a href="#menu">Our Menu</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+      <button class="cart-button" id="openCart">Your Order <span id="cartCount">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">AUTHENTIC AFRICAN CUISINE</p>
+        <h1>Good food.<br><em>Beautiful memories.</em></h1>
+        <p class="hero-copy">Freshly prepared African meals made with care, flavour and a little touch of royalty.</p>
+        <p class="motto">“Taste the craft behind every plate.”</p>
+        <div class="hero-actions"><a class="btn btn-gold" href="#menu">Explore our menu</a><a class="btn btn-outline" href="#contact">Contact us</a></div>
+      </div>
+      <div class="hero-note"><span>MADE WITH LOVE</span><span>•</span><span>SERVED WITH PRIDE</span></div>
+    </section>
+
+    <section class="intro section-wrap" id="about">
+      <div class="intro-photo"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=85" alt="A colourful meal"></div>
+      <div class="intro-copy">
+        <p class="eyebrow">WELCOME TO PRETTY QUEEN DISHES</p>
+        <h2>Food that brings<br><em>people together.</em></h2>
+        <p>At Pretty Queen Dishes, we celebrate the richness of African cuisine. We believe every plate should be full of flavour, thoughtfully prepared and beautifully served.</p>
+        <p>Whether you are ordering a meal for yourself, sharing with family or planning a special occasion, we look forward to serving you.</p>
+        <a class="text-link" href="#contact">Get in touch <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="menu-section section-wrap" id="menu">
+      <div class="section-heading">
+        <p class="eyebrow">MADE TO DELIGHT</p><h2>Explore our <em>menu</em></h2>
+        <p>Discover our available meals. Add your favourites to your order.</p>
+      </div>
+      <div class="filter-row" id="categoryFilters"><button class="filter active" data-category="all">All meals</button></div>
+      <div class="food-grid" id="productGrid"><div class="loading">Loading our menu...</div></div>
+      <p class="empty-state hidden" id="menuEmpty">Our menu is being updated. Please check back soon or contact us.</p>
+    </section>
+
+    <section class="gallery-section section-wrap" id="gallery">
+      <div class="section-heading">
+        <p class="eyebrow">A FEAST FOR THE EYES</p><h2>From our <em>kitchen</em></h2>
+        <p>Take a look at some of the meals and moments we love to share.</p>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"><div class="loading">Loading gallery...</div></div>
+      <p class="empty-state hidden" id="galleryEmpty">Our food gallery will be updated soon.</p>
+    </section>
+
+    <section class="promise">
+      <div><span class="promise-icon">✦</span><p class="eyebrow">OUR PROMISE</p><h2>Every plate tells<br>a delicious story.</h2><p>Thoughtful preparation. Wonderful flavours. A memorable experience.</p></div>
+    </section>
+
+    <section class="contact-section section-wrap" id="contact">
+      <div class="section-heading"><p class="eyebrow">WE ARE HERE FOR YOU</p><h2>Let's make your next meal <em>special.</em></h2><p>Questions, enquiries or a special request? Reach out to us.</p></div>
+      <div class="contact-grid">
+        <article class="contact-card"><span>☎</span><h3>Call us</h3><a href="tel:07069641118">07069641118</a><a href="tel:07047560292">07047560292</a></article>
+        <article class="contact-card"><span>✉</span><h3>Email us</h3><a href="mailto:estherzik00@gmail.com">estherzik00@gmail.com</a></article>
+        <article class="contact-card"><span>⌖</span><h3>Visit us</h3><p>Mambilla Barracks,<br>Asokoro, Abuja, Nigeria.</p></article>
+      </div>
+      <div class="contact-cta"><a class="btn btn-green" href="https://wa.me/2347069641118?text=Hello%20Pretty%20Queen%20Dishes%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener">Chat with us on WhatsApp</a></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">PQ</span><span>Pretty Queen <b>Dishes</b><small>A TASTE OF AFRICA</small></span></a><p>“Taste the craft behind every plate.”</p><small>© <span id="year"></span> Pretty Queen Dishes. All rights reserved.</small><a href="admin.html">Admin</a></footer>
+
+  <div class="modal-backdrop hidden" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="modal cart-modal">
+      <button class="modal-close" id="closeCart" aria-label="Close">×</button>
+      <p class="eyebrow">YOUR SELECTION</p><h2 id="cartTitle">Your order</h2>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-total"><span>Total</span><strong id="cartTotal">₦0</strong></div>
+      <form id="checkoutForm" class="checkout-form">
+        <label>Your name<input name="customer_name" required maxlength="100" placeholder="Full name"></label>
+        <label>Phone number<input name="customer_phone" required maxlength="25" placeholder="Phone number"></label>
+        <label>Delivery address<input name="delivery_address" required maxlength="300" placeholder="Where should we deliver?"></label>
+        <label>Additional notes<textarea name="notes" rows="2" maxlength="1000" placeholder="Optional instructions"></textarea></label>
+        <button class="btn btn-green full-width" type="submit" id="placeOrder">Submit order</button>
+        <p class="form-note">Submitting an order sends your request to Pretty Queen Dishes. Payment and delivery arrangements will be confirmed with you.</p>
+      </form>
+      <p id="checkoutMessage" class="status-message" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
