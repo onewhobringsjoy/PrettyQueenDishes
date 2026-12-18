@@ -99,8 +99,10 @@ async function loadMedia() {
   const { data, error } = await db.from("gallery_media").select("*").order("created_at",{ascending:false});
   if (error) { message("mediaMessage",error.message,true); return; }
   $("statMedia").textContent = data.length;
-  $("adminMediaGrid").innerHTML = data.map(m => `<article class="admin-media-card">${m.media_type === "video" ? `<video src="${escapeHTML(m.media_url)}" controls></video>` : `<img src="${escapeHTML(m.media_url)}" alt="${escapeHTML(m.title || "Gallery image")}">`}<div><strong>${escapeHTML(m.title || "Untitled media")}</strong><button class="table-action danger" data-delete-media="${m.id}" data-path="${escapeHTML(m.storage_path)}">Delete</button></div></article>`).join("") || '<p class="muted">No media uploaded yet.</p>';
+  $("adminMediaGrid").innerHTML = data.map(m => `<article class="admin-media-card">${m.media_type === "video" ? `<video src="${escapeHTML(m.media_url)}" controls></video>` : `<img src="${escapeHTML(m.media_url)}" alt="${escapeHTML(m.title || "Gallery image")}">`}<div><strong>${escapeHTML(m.title || "Untitled media")}</strong><small>${escapeHTML(m.category || "Uncategorised")} · ${m.is_public ? "Published" : "Hidden"}</small><button class="table-action" data-edit-media="${m.id}">Edit details</button><button class="table-action" data-toggle-media="${m.id}" data-public="${m.is_public}">${m.is_public ? "Hide" : "Publish"}</button><button class="table-action danger" data-delete-media="${m.id}" data-path="${escapeHTML(m.storage_path)}">Delete</button></div></article>`).join("") || '<p class="muted">No media uploaded yet.</p>';
   $("adminMediaGrid").querySelectorAll("[data-delete-media]").forEach(b => b.addEventListener("click", () => deleteMedia(b.dataset.deleteMedia,b.dataset.path)));
+  $("adminMediaGrid").querySelectorAll("[data-edit-media]").forEach(b => b.addEventListener("click", () => editMedia(data.find(m => m.id === b.dataset.editMedia))));
+  $("adminMediaGrid").querySelectorAll("[data-toggle-media]").forEach(b => b.addEventListener("click", () => toggleMedia(b.dataset.toggleMedia, b.dataset.public === "true")));
 }
 $("mediaForm").addEventListener("submit", async e => {
   e.preventDefault(); const fd = new FormData(e.currentTarget); const files = Array.from(fd.getAll("files")).filter(f => f.size);
@@ -112,11 +114,21 @@ $("mediaForm").addEventListener("submit", async e => {
     const { error: uploadError } = await db.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});
     if (uploadError) { message("mediaMessage",uploadError.message,true); continue; }
     const url = db.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
-    const { error: rowError } = await db.from("gallery_media").insert({title:String(fd.get("title") || "").trim() || file.name,media_url:url,media_type:file.type.startsWith("video/") ? "video" : "image",storage_path:path});
+    const { error: rowError } = await db.from("gallery_media").insert({title:String(fd.get("title") || "").trim() || file.name,category:String(fd.get("category") || "").trim() || null,media_url:url,media_type:file.type.startsWith("video/") ? "video" : "image",storage_path:path});
     if (rowError) { await db.storage.from(BUCKET).remove([path]); message("mediaMessage",rowError.message,true); }
   }
   setBusy(btn,false); e.currentTarget.reset(); message("mediaMessage","Upload process finished. Check the gallery below."); loadMedia();
 });
+async function editMedia(item) {
+  const title = prompt("Gallery item title:", item.title || ""); if (title === null) return;
+  const category = prompt("Category (e.g. Rice dishes, Soups, Small chops):", item.category || ""); if (category === null) return;
+  const { error } = await db.from("gallery_media").update({ title: title.trim(), category: category.trim() || null }).eq("id", item.id);
+  if (error) message("mediaMessage", error.message, true); else { message("mediaMessage", "Gallery details updated."); loadMedia(); }
+}
+async function toggleMedia(id, currentlyPublic) {
+  const { error } = await db.from("gallery_media").update({ is_public: !currentlyPublic }).eq("id", id);
+  if (error) message("mediaMessage", error.message, true); else { message("mediaMessage", currentlyPublic ? "Gallery item hidden from visitors." : "Gallery item published."); loadMedia(); }
+}
 async function deleteMedia(id,path) {
   if (!confirm("Delete this gallery item?")) return;
   if (path) { const { error: storageError } = await db.storage.from(BUCKET).remove([path]); if (storageError) { message("mediaMessage",storageError.message,true); return; } }

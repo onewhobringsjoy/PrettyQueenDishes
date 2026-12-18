@@ -23,6 +23,7 @@ create table if not exists public.products (
 create table if not exists public.gallery_media (
   id uuid primary key default gen_random_uuid(),
   title text,
+  category text,
   media_url text not null,
   media_type text not null check (media_type in ('image','video')),
   storage_path text not null,
@@ -35,7 +36,8 @@ alter table public.products
   add column if not exists category text default 'Other';
 
 alter table public.gallery_media
-  add column if not exists storage_path text;
+  add column if not exists storage_path text,
+  add column if not exists category text;
 
 create table if not exists public.orders (
   id uuid primary key default gen_random_uuid(),

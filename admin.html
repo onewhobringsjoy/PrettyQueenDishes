@@ -21,7 +21,7 @@
       <div class="dashboard-heading"><div><p class="eyebrow">BUSINESS MANAGEMENT</p><h1>Admin dashboard</h1><p id="adminEmail" class="muted"></p></div><button id="logoutBtn" class="btn btn-outline-dark">Sign out</button></div>
       <div class="stats-grid"><article class="stat-card"><span>Listed meals</span><strong id="statProducts">—</strong></article><article class="stat-card"><span>Gallery media</span><strong id="statMedia">—</strong></article><article class="stat-card"><span>Orders received</span><strong id="statOrders">—</strong></article><article class="stat-card"><span>Pending orders</span><strong id="statPending">—</strong></article></div>
 
-      <div class="admin-tabs"><button class="admin-tab active" data-tab="productsPanel">Meals</button><button class="admin-tab" data-tab="mediaPanel">Gallery uploads</button><button class="admin-tab" data-tab="ordersPanel">Orders</button></div>
+      <div class="admin-tabs"><button class="admin-tab active" data-tab="productsPanel">Meals</button><button class="admin-tab" data-tab="mediaPanel">Food gallery</button><button class="admin-tab" data-tab="ordersPanel">Orders</button></div>
 
       <section class="admin-panel" id="productsPanel">
         <div class="panel-heading"><div><h2>Manage meals</h2><p>Add meals to the customer-facing menu.</p></div></div>
@@ -40,9 +40,10 @@
       </section>
 
       <section class="admin-panel hidden" id="mediaPanel">
-        <div class="panel-heading"><div><h2>Food gallery</h2><p>Upload photos and videos for all website visitors to see.</p></div></div>
+        <div class="panel-heading"><div><h2>Food gallery</h2><p>Upload and manage the photos and videos displayed in your public food gallery.</p></div></div>
         <form id="mediaForm" class="admin-form">
           <label>Title (optional)<input name="title" maxlength="100" placeholder="e.g. Our signature jollof rice"></label>
+          <label>Category (optional)<input name="category" maxlength="60" placeholder="e.g. Rice dishes, Soups, Small chops"></label>
           <label>Select photos or videos<input name="files" type="file" accept="image/*,video/*" multiple required></label>
           <p class="form-note">Large videos may take time to upload. Use reasonably compressed files.</p>
           <button class="btn btn-green" type="submit" id="uploadMediaBtn">Upload media</button>

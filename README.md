@@ -80,3 +80,28 @@ Motto: Taste the craft behind every plate.
 Email: estherzik00@gmail.com  
 Phone: 07069641118 / 07047560292  
 Address: Mambilla Barracks, Asokoro, Abuja, Nigeria.
+
+## Gallery-only public website update
+
+The public `index.html` is now a portfolio-style food gallery. It does not display products, prices, a cart, checkout, customer ordering, or order forms. Visitors can browse published gallery photos/videos, filter by category, open items in a larger viewer, and contact Pretty Queen Dishes through WhatsApp, Instagram, or email.
+
+The admin dashboard's **Food gallery** tab supports uploading photos/videos, adding a title and category, editing those details, publishing/hiding an item, and deleting an item.
+
+### Important Supabase update
+
+Before deploying this version, run the updated `supabase/schema.sql` in the Supabase SQL Editor. It adds the `category` column to `gallery_media` while retaining existing gallery records and storage. If you prefer a minimal migration, run:
+
+```sql
+alter table public.gallery_media
+add column if not exists category text;
+```
+
+Do not delete your existing Supabase project, `gallery_media` rows, `food-media` storage bucket, or administrator account. Existing gallery media should remain available.
+
+### Instagram profile
+
+The Instagram button currently opens Instagram's homepage because the exact Pretty Queen Dishes profile URL was not included. Replace `https://www.instagram.com/` in `index.html` with the correct profile URL before publishing.
+
+### Deploy
+
+Upload the contents of the `pretty-queen-dishes` folder to the same hosting project. Keep `js/supabase-config.js` configured with the existing Supabase project and its browser-safe publishable key. Never put a Supabase service-role/secret key in frontend files.
